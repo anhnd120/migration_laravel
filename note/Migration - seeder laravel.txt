@@ -1,0 +1,35 @@
+1. Migration - Dùng để tạo CSDL, tạo bảng, điều chỉnh bảng trong CSDL
+- Các file Migration nằm trong folder database/migrations
+- Cấu trúc file migrations gồm 2 hàm
+    + function up(): Dùng để thực thi đi (khi migrate sẽ gọi đến hàm up của các file)
+    + function down(): dùng để thực thi quay lại(khi rollback sẽ gọi đến hàm down)
+- Để tạo file migration: "php artisan make:migration create/update/add_field/drop_field + _ten_bang_table 
+- Để chạy migration: "php artisan migrate"
+- Kiểm tra trạng thái migration: "php artisan migrate:status"
+- Để quay lại bước(batch) vừa chạy - mới nhất: "php artisan migrate:rollback"
+- Để quay lại theo số file từ dưới lên: "php artisan migrate:rollback --step=*"
+- Để quay bước nhất định: "php artisan migrate:rollback --batch=*"
+- Để rollback 1 file chỉ định: "php artisan migrate:rollback --path=database/migrations/file.php"
+- Xem trước lệnh SQL của migration mà không chạy: "php artisan migrate --pretend"
+- Lưu ý khi dùng lệnh "php artisan migrate:reset" hoặc "php artisan migrate:refresh"
+    thì CSDL sẽ xóa toàn bộ, không thể khôi phục, chỉ dùng cho trường hợp db không có dữ liệu hoặc dữ liệu không quan trọng
+
+2. SEEDER - Dùng để tạo dữ liệu mẫu
+- Seeder sử dụng để tạo dữ liệu theo quy tắc, giới hạn, giá trị được định nghĩa sẵn
+    - Seeder phù hợp cho việc tạo số lượng bản ghi vừa phải
+    - Các file seeder được khai báo trong folder: database/seeders
+    - Để khởi tạo file seeder: php artisan make:seeder TenBangSeeder
+    - Để chạy file seeder:
+        + Cách 1: php artisan db:seed --class=TenBangSeeder
+        + Cách 2: Thêm TenBangSeeder vào file DatabaseSeeder theo cú pháp
+            $this->call([
+                TenBang1Seeder::class,
+                TenBang2Seeder::class
+            ]);
+        Sau đó chạy lệnh php artisan db:seed
+    - Lưu ý: seeder hoạt động độc lập
+
+3. MỞ RỘNG: 
+Model + Migration: "php artisan make:model Product -m"
+Model + Migration + Seeder: "php artisan make:model Product -ms"
+Model + Migration + Seeder + Factory: "php artisan make:model Product -msf"
